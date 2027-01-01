@@ -1,5 +1,8 @@
 package com.nuvio.app.features.search
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -99,6 +102,11 @@ fun SearchScreen(
 ) {
     val focusRequester = remember { FocusRequester() }
     var isSearchFocused by remember { mutableStateOf(false) }
+    val searchOutlineColor by animateColorAsState(
+        targetValue = if (isSearchFocused) MaterialTheme.colorScheme.primary.copy(alpha = 0.72f)
+        else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.48f),
+        label = "search_field_outline",
+    )
 
     ScreenActivityEffect(listState) { screenActive ->
         if (!screenActive) {
@@ -266,7 +274,16 @@ fun SearchScreen(
                         modifier = Modifier.padding(horizontal = 16.dp),
                     )
                     androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(6.dp))
-                    androidx.compose.foundation.layout.Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+                    androidx.compose.foundation.layout.Box(
+                        modifier = Modifier
+                            .padding(horizontal = 16.dp)
+                            .animateContentSize()
+                            .border(
+                                width = if (isSearchFocused) 1.5.dp else 1.dp,
+                                color = searchOutlineColor,
+                                shape = RoundedCornerShape(NuvioTokens.Radius.xl),
+                            ),
+                    ) {
                         NuvioInputField(
                             value = query,
                             onValueChange = { query = it },
@@ -472,6 +489,7 @@ private fun SearchRecentSection(
     Column(
         modifier = modifier
             .fillMaxWidth()
+            .animateContentSize()
             .padding(horizontal = 16.dp, vertical = 4.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -502,6 +520,7 @@ internal fun SearchRecentRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .animateContentSize()
             .clickable(onClick = onSearchPress)
             .padding(vertical = 2.dp)
             .background(
