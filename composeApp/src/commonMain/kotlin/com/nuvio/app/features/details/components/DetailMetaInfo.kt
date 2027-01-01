@@ -85,7 +85,7 @@ fun DetailMetaInfo(
         modifier = modifier
             .fillMaxWidth()
             .animateContentSize(),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         val releaseLine = formatMetaReleaseLineForDetails(meta)
         val runtimeText = formatRuntimeForDisplay(meta.runtime)
@@ -184,7 +184,7 @@ fun DetailMetaInfo(
             ExpandableDescription(
                 text = meta.description,
                 collapsedMaxLines = 3,
-                style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 22.sp),
+                style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 24.sp),
             )
         }
     }
@@ -329,8 +329,8 @@ internal fun DetailHeroMetaBadge(
     }
 }
 
-internal val MetaBadgeShape = RoundedCornerShape(6.dp)
-internal val MetaBadgePadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+internal val MetaBadgeShape = RoundedCornerShape(8.dp)
+internal val MetaBadgePadding = PaddingValues(horizontal = 10.dp, vertical = 5.dp)
 
 @Composable
 private fun MetaBadgeText(
