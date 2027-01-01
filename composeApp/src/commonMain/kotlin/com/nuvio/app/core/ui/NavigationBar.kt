@@ -6,6 +6,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -157,6 +158,11 @@ fun NuvioNavigationBar(
                 },
             )
             .background(Color(0xFF1C1C1E).copy(alpha = if (hazeState != null) 0.55f else 0.82f))
+            .border(
+                width = 1.dp,
+                color = Color.White.copy(alpha = 0.08f),
+                shape = RoundedCornerShape(NuvioTokens.Radius.full),
+            )
 
         Box(modifier = pillModifier) {
             Row(
@@ -241,14 +247,6 @@ private class NuvioNavigationBarScopeImpl(
             ),
             label = "nav_icon_scale",
         )
-        val iconScale by animateFloatAsState(
-            targetValue = if (selected) 1.1f else 1f,
-            animationSpec = spring(
-                dampingRatio = Spring.DampingRatioNoBouncy,
-                stiffness = Spring.StiffnessMediumLow,
-            ),
-            label = "nav_icon_scale",
-        )
         // Selected item gets a pill-shaped highlight using accent at low opacity
         val selectedBgColor by animateColorAsState(
             targetValue = if (selected) tokens.colors.accent.copy(alpha = NuvioTokens.Opacity.selected)
@@ -302,6 +300,14 @@ private class NuvioNavigationBarScopeImpl(
         val iconColor by animateColorAsState(
             targetValue = if (selected) tokens.colors.accent else tokens.colors.textMuted,
             label = "nav_icon_color",
+        )
+        val iconScale by animateFloatAsState(
+            targetValue = if (selected) 1.08f else 1f,
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioNoBouncy,
+                stiffness = Spring.StiffnessMediumLow,
+            ),
+            label = "nav_drawable_icon_scale",
         )
         val selectedBgColor by animateColorAsState(
             targetValue = if (selected) tokens.colors.accent.copy(alpha = NuvioTokens.Opacity.selected)
