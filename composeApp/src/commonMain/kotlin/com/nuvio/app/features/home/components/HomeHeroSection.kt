@@ -273,6 +273,22 @@ fun HomeHeroSection(
                         ),
                 )
 
+                // A restrained edge vignette gives the featured artwork a more cinematic frame.
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.horizontalGradient(
+                                colorStops = arrayOf(
+                                    0.0f to MaterialTheme.colorScheme.background.copy(alpha = 0.34f),
+                                    0.16f to MaterialTheme.colorScheme.background.copy(alpha = 0f),
+                                    0.84f to MaterialTheme.colorScheme.background.copy(alpha = 0f),
+                                    1.0f to MaterialTheme.colorScheme.background.copy(alpha = 0.34f),
+                                ),
+                            ),
+                        ),
+                )
+
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
