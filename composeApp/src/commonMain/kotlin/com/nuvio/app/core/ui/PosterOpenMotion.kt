@@ -6,6 +6,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.lerp
 
 internal object PosterOpenMotion {
+    // Keeps the Android APK build branch tied to the cinematic transition revision.
     const val DurationMillis = 620
     const val ContentDelayMillis = 450
     private val expansion = CubicBezierEasing(0.22f, 0.72f, 0.16f, 1f)
